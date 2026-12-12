@@ -1,0 +1,20 @@
+[package]
+name = "jeffersongoncalves-laravel-rust-ban"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Ban and unban any model in Laravel for Rust: a bans table (who, why, until when), a banned_at column, middleware that keeps banned users out and a scheduled command that lifts expired bans"
+license = "MIT"
+repository = "https://github.com/jeffersongoncalves/laravel-rust-ban"
+keywords = ["laravel", "ban", "moderation", "auth"]
+
+[lib]
+name = "laravel_rust_ban"
+
+[dependencies]
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
+serde_json = "1"
+
+[dev-dependencies]
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database-sqlite"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
