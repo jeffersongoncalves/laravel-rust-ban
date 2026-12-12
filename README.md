@@ -2,6 +2,10 @@
 
 # Laravel Rust Ban
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-rust-ban?style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-ban/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-rust-ban/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-ban/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-rust-ban?style=flat-square)](LICENSE.md)
+
 Ban and unban any model of a [Laravel for Rust](https://laravel.com/rust/docs) app: a ban row per ban (who, why, until when) in a `bans` table, a `banned_at` column on the model's own table, middleware that keeps banned users out, and the `ban:delete-expired` command, scheduled every minute, that lifts expired bans.
 
 A Rust take on [cybercog/laravel-ban](https://github.com/cybercog/laravel-ban), the base of [filament-ban](https://github.com/jeffersongoncalves/filament-ban). Same design as [laravel-go-ban](https://github.com/jeffersongoncalves/laravel-go-ban).
