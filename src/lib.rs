@@ -343,8 +343,15 @@ impl<U: Authenticatable + Model> Middleware for LogOutBanned<U> {
             return Ok(next.run(request).await);
         }
         let back = request.header("referer").unwrap_or("/").to_owned();
-        let (parts, _) = request.into_http().into_parts();
-        Auth::<U>::of(&parts).await?.logout().await?;
+        let (mut parts, _) = request.into_http().into_parts();
+        // 0.4: Auth::of is crate-private; the extractor is the public way in
+        <Auth<U> as laravel::axum::extract::FromRequestParts<()>>::from_request_parts(
+            &mut parts,
+            &(),
+        )
+        .await?
+        .logout()
+        .await?;
         Ok(Redirect::to(back).into_response())
     }
 }
